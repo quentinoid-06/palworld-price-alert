@@ -1,0 +1,14 @@
+
+{
+  "name": "palworld-price-alert",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node alert.mjs"
+  },
+  "dependencies": {
+    "allkeyshop-api": "3.0.0",
+    "nodemailer": "10.6.6"
+  }
+}
