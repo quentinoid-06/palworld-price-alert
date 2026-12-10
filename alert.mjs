@@ -1,25 +1,47 @@
 
 import { AllkeyshopService } from "allkeyshop-api";
-import nodemailer from "nodemailer";
 import { readFile, writeFile } from "node:fs/promises";
 
-const {
-  GMAIL_USER,
-  GMAIL_APP_PASSWORD,
-  ALERT_EMAIL
-} = process.env;
+const token = process.env.GITHUB_TOKEN;
+const repository = process.env.GITHUB_REPOSITORY;
 
-if (!GMAIL_USER || !GMAIL_APP_PASSWORD || !ALERT_EMAIL) {
-  throw new Error("Configuration Gmail incomplète.");
+if (!token || !repository) {
+  throw new Error("Configuration GitHub manquante.");
 }
 
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: GMAIL_USER,
-    pass: GMAIL_APP_PASSWORD.replace(/\s/g, "")
+const [owner, repo] = repository.split("/");
+
+async function createNotification(title, body) {
+  const response = await fetch(
+    `https://api.github.com/repos/${owner}/${repo}/issues`,
+    {
+      method: "POST",
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        title,
+        body,
+        assignees: ["quentinoid-06"]
+      })
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      `Erreur GitHub ${response.status}: ${
+        data.message || "Création de notification impossible."
+      }`
+    );
   }
-});
+
+  console.log(`Notification créée : ${data.html_url}`);
+}
 
 let previous = {
   initialized: false,
@@ -73,7 +95,6 @@ for (const offer of result.offers) {
   const oldPrice = Number(previous.offers?.[key]?.price);
 
   const isNew =
-    !previous.initialized ||
     !Number.isFinite(oldPrice) ||
     price < oldPrice;
 
@@ -88,49 +109,44 @@ for (const offer of result.offers) {
   }
 }
 
-if (!previous.initialized) {
-  await transporter.sendMail({
-    from: GMAIL_USER,
-    to: ALERT_EMAIL,
-    subject: "Palworld : surveillance activée",
-    text:
-      "La surveillance automatique de Palworld est activée.\n\n" +
-      "Seuil : moins de 10 EUR.\n" +
-      "Plateforme : PC.\n" +
-      "Boutiques : toutes les boutiques disponibles dans AllKeyShop."
-  });
+// Première notification : vérification du système.
+if (!previous.githubNotificationSetupSent) {
+  await createNotification(
+    "Palworld : notifications GitHub activées",
+    "Le système de surveillance Palworld est connecté à GitHub.\n\n" +
+    "Cette notification confirme que les alertes peuvent être attribuées à ton compte.\n\n" +
+    "Seuil : moins de 10 €.\n" +
+    "Plateforme : PC.\n" +
+    "Boutiques : toutes celles disponibles dans AllKeyShop."
+  );
 }
 
+// Notification des nouvelles offres ou des baisses de prix.
 if (alerts.length > 0) {
   const message = alerts.map(offer =>
-    `Prix relevé : ${offer.price.toFixed(2)} EUR\n` +
+    `Prix relevé : ${offer.price.toFixed(2)} €\n` +
     `Boutique : ${offer.merchant}\n` +
     `Édition : ${offer.edition}\n` +
     `Région : ${offer.region}\n` +
     `Dernière observation : ${offer.lastSeen}`
   ).join("\n\n--------------------\n\n");
 
-  await transporter.sendMail({
-    from: GMAIL_USER,
-    to: ALERT_EMAIL,
-    subject: "PALWORLD : OFFRE SOUS 10 EUR !",
-    text:
-      "Une nouvelle offre Palworld répond à ton seuil :\n\n" +
-      message +
-      "\n\nComparer les offres :\n" +
-      "https://www.allkeyshop.com/blog/buy-palworld-cd-key-compare-prices/\n\n" +
-      "Attention : vérifie le prix final sur la boutique avant achat."
-  });
+  await createNotification(
+    `🎮 PALWORLD : ${alerts.length} offre(s) sous 10 €`,
+    message +
+    "\n\nComparer les offres :\n" +
+    "https://www.allkeyshop.com/blog/buy-palworld-cd-key-compare-prices/\n\n" +
+    "Vérifie toujours le prix final sur la boutique avant achat."
+  );
 }
 
 await writeFile(
   "state.json",
   JSON.stringify({
     initialized: true,
+    githubNotificationSetupSent: true,
     offers: currentOffers
   }, null, 2) + "\n"
 );
 
-console.log(
-  `${alerts.length} nouvelle(s) alerte(s).`
-);
+console.log(`${alerts.length} nouvelle(s) alerte(s).`);
