@@ -1,5 +1,9 @@
 {
   "initialized": true,
   "githubNotificationSetupSent": true,
-  "offers": {}
+  "offers": {
+    "Kinguin||Standard Edition||Steam Gift": {
+      "price": 9.97
+    }
+  }
 }
