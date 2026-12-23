@@ -2,8 +2,11 @@
   "initialized": true,
   "githubNotificationSetupSent": true,
   "offers": {
+    "Wyrel||Standard Edition||Steam": {
+      "price": 9.4
+    },
     "Kinguin||Standard Edition||Steam Gift": {
-      "price": 9.96
+      "price": 9.68
     }
   }
 }
