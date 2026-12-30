@@ -1,5 +1,12 @@
 {
   "initialized": true,
   "githubNotificationSetupSent": true,
-  "offers": {}
+  "offers": {
+    "K4G||Standard Edition||Steam Gift": {
+      "price": 9.96
+    },
+    "G2A||Standard Edition||Steam Gift": {
+      "price": 9.81
+    }
+  }
 }
