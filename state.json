@@ -2,11 +2,20 @@
   "initialized": true,
   "githubNotificationSetupSent": true,
   "offers": {
-    "K4G||Standard Edition||Steam Gift": {
-      "price": 9.96
+    "GAMIVO||Standard Edition||Steam Gift": {
+      "price": 9.61
+    },
+    "GAMIVO||Standard Edition||Steam Gift EU": {
+      "price": 9.62
+    },
+    "G2A||Standard Edition||Steam Gift EU": {
+      "price": 9.7
     },
     "G2A||Standard Edition||Steam Gift": {
-      "price": 9.81
+      "price": 9.61
+    },
+    "K4G||Standard Edition||Steam Gift": {
+      "price": 9.96
     }
   }
 }
