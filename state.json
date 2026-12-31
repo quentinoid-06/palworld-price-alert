@@ -2,11 +2,14 @@
   "initialized": true,
   "githubNotificationSetupSent": true,
   "offers": {
-    "GAMIVO||Standard Edition||Steam Gift EU": {
-      "price": 9.72
+    "GAMIVO||Standard Edition||Steam Gift": {
+      "price": 9.69
     },
     "G2A||Standard Edition||Steam Gift": {
-      "price": 9.61
+      "price": 9.7
+    },
+    "GAMIVO||Standard Edition||Steam Gift EU": {
+      "price": 9.72
     }
   }
 }
