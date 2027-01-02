@@ -2,23 +2,26 @@
   "initialized": true,
   "githubNotificationSetupSent": true,
   "offers": {
+    "G2A||Standard Edition||Steam Gift": {
+      "price": 9.52
+    },
     "Driffle||Standard Edition||Steam Gift": {
-      "price": 9.69
+      "price": 9.5
     },
     "Driffle||Standard Edition||Steam Gift EU": {
-      "price": 9.95
+      "price": 9.56
     },
     "K4G||Standard Edition||Steam Gift": {
-      "price": 9.94
+      "price": 9.86
     },
     "GAMIVO||Standard Edition||Steam Gift": {
       "price": 9.6
     },
     "G2A||Standard Edition||Steam Gift EU": {
-      "price": 9.65
+      "price": 9.56
     },
     "GAMIVO||Standard Edition||Steam Gift EU": {
-      "price": 9.72
+      "price": 9.73
     }
   }
 }
